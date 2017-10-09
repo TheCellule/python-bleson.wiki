@@ -43,7 +43,7 @@ Observer/Scanning example
         advertisement = device.advertisement     # instance of 'Advertisement'
         print(advertisement.device_name)  
         print(advertisement.tx_power)
-        print(advertisement.manufacturer_data)
+        print(advertisement.manufacturer_data) 
 
 
     observer.on_scan_response = advertisement_update
@@ -54,15 +54,14 @@ Observer/Scanning example
 Advertiser example
 
     from signal import pause
+
     from bleson import AdapterManager
     from bleson import Advertisement
     from bleson.roles import Advertiser
 
     adapter = AdapterManager.get_adapter()   # defaults to first found HCI device
     advertiser = Advertiser(adapter)
-    advertisement = Advertisement(device_name="bleson")
-
-    advertiser.data = advertisement
+    advertiser.advertisement = Advertisement(device_name="bleson")
 
     advertiser.start()
     pause()
@@ -84,7 +83,7 @@ Almost identical to Advertising example above but accepts raw advertising data g
 
     adapter = AdapterManager.get_adapter()   # defaults to first found HCI device
     advertiser = Advertiser(adapter)
-    advertisement = Advertisement(data=ADV_RAW_DATA)
+    advertiser.advertisement = Advertisement(data=ADV_RAW_DATA)
 
     advertiser.start()
     pause()
