@@ -28,7 +28,7 @@ Roles
 Scanner example
 
     from signal import pause
-    from bleson.adapters import AdapterManager
+    from bleson import AdapterManager
     from bleson.roles import Observer
 
     adapter = AdapterManager.get_adapter()   # default to first found HCI device
@@ -45,12 +45,12 @@ Scanner example
 Advertiser example
 
     from signal import pause
-    from bleson.adapters import AdapterManager
-    from bleson.roles import Advertiser
+    from bleson import AdapterManager
     from bleson import Advertisement
+    from bleson.roles import Advertiser
 
     adapter = AdapterManager.get_adapter()   # defaults to first found HCI device
-    advertiser = Advertised(adapter)
+    advertiser = Advertiser(adapter)
     advertisement = Advertisement(device_name="bleson")
 
     advertiser.data = advertisement
