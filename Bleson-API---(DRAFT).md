@@ -38,7 +38,7 @@ Observer/Scanning example
         print(device.device_name)
         print(device.tx_power)
         print(device.rssi)
-	print(device.advertisement)  # instance of 'Advertisement'
+        print(device.advertisement)  # instance of 'Advertisement'
 
     observer.on_scan_response = advertisment_update
     observer.start()
