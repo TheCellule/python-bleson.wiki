@@ -34,10 +34,13 @@ Observer/Scanning example
     adapter = AdapterManager.get_adapter()   # default to first found HCI device
     observer = Observer(adapter)
 
-    def scan_callback(device):
-	print(device.advertisement_data)
+    def advertisment_update(device):
+        print(device.device_name)
+        print(device.tx_power)
+        print(device.rssi)
+	print(device.advertisement)  # instance of 'Advertisement'
 
-    observer.on_scan_response = scan_callback
+    observer.on_scan_response = advertisment_update
     observer.start()
     pause()
 
@@ -57,5 +60,4 @@ Advertiser example
 
     advertiser.start()
     pause()
-
 
