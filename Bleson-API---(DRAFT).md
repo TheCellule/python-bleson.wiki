@@ -25,7 +25,7 @@ Roles
 
 
 
-Scanner example
+Observer/Scanning example
 
     from signal import pause
     from bleson import AdapterManager
