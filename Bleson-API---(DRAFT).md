@@ -84,9 +84,7 @@ Almost identical to Advertising example above but accepts raw advertising data g
 
     adapter = AdapterManager.get_adapter()   # defaults to first found HCI device
     advertiser = Advertiser(adapter)
-    advertisement = Advertisement(data= ADV_RAW_DATA)
-
-    advertiser.data = advertisement
+    advertisement = Advertisement(data=ADV_RAW_DATA)
 
     advertiser.start()
     pause()
