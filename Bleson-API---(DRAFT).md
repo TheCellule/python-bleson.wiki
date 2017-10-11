@@ -87,3 +87,16 @@ Almost identical to Advertising example above but accepts raw advertising data g
 
     advertiser.start()
     pause()
+
+
+_Comment (IH):_ If `Eddystone` is basically just an advertising beacon, it could be a subclass of `Advertiser`, so we'd have just...
+
+    advertiser = Eddystone('www.bleson.com', adapter)
+    advertiser.start()
+
+in the user code, with the implementation doing -
+
+    class Eddystone(Advertiser):
+        def __init__(self, url, adapter):
+            Advertiser.__init__(self, adapter)
+            self.advertisement = make_some_advertisement(url)
